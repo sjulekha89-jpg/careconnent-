@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareConnect</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123B63">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="CareConnect is a demo healthcare directory for West Bengal. Visitors search example doctors by speciality and city and browse example hospitals. Navy, light blue and white layout with a contact form.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--navy:#123B63;--soft:#EAF3FA;--bg:#FFFFFF;--card:#FFFFFF;--ink:#123B63;--line:#C5DAEC;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#122b47;--bg:#0b1d31;--card:#102640;--ink:#EAF3FA;--line:#2c4d70;color-scheme:dark}}
+:root[data-theme="dark"]{--soft:#122b47;--bg:#0b1d31;--card:#102640;--ink:#EAF3FA;--line:#2c4d70;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#123B63;z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:#123B63;padding:10px 20px;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;z-index:9}
+nav a{color:#fff;text-decoration:none;font-size:.9rem}
+nav .logo{font-size:1.3rem;font-weight:800;margin-right:auto;width:100%}
+.logo span{display:inline-block;background:#fff;color:#123B63;border-radius:7px;width:28px;text-align:center;margin-right:8px}
+section{padding:44px 20px}section>*{max-width:960px;margin-left:auto;margin-right:auto}
+.alt{background:var(--soft)}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin-top:0;margin-bottom:12px}
+h2{margin-top:0}h3{margin:0 0 6px}
+p{margin-top:6px}
+input,select,textarea,button{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+button{cursor:pointer;background:#123B63;color:#fff;border-color:#5b86b0;font-weight:600}
+.search{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--card);border:1px solid var(--line);padding:14px;border-radius:14px;margin-top:24px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.chips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.chips button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:.8rem;font-weight:600}
+form.contact{display:grid;gap:10px;max-width:480px;margin-left:max(0px,calc(50% - 480px))}
+footer{background:#123B63;color:#fff;padding:24px 20px;text-align:center}
+#docs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.slide{flex:0 0 min(300px,85%);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 20px #123b6322}
+.photo{background:linear-gradient(160deg,#123B63,#3d79ad);text-align:center;padding-top:18px}
+.photo svg{width:130px;height:130px;display:block;margin:auto}
+.info{padding:16px 18px}.info h3{font-size:1.3rem}
+.mob{background:var(--soft);border-radius:10px;padding:10px;text-align:center;font-weight:800}
+.arrows{display:flex;gap:10px;justify-content:center;margin-top:8px}.arrows button{width:64px}
+#home.alt{background:radial-gradient(circle at 85% 10%,#3d8ccc,transparent 45%),linear-gradient(145deg,#0a2440,#123B63 60%,#1d5a8f);color:#fff;padding-top:56px;padding-bottom:56px;text-align:center}
+#home h1{font-size:clamp(2.5rem,9vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+#home .search{border:0;border-radius:20px;box-shadow:0 20px 45px #0006;color:var(--ink)}
+.pulse{display:block;width:min(420px,100%);margin:0 auto;fill:none;stroke:#9fd4ff;stroke-width:3;stroke-dasharray:600;animation:beat 3s linear 2}
+@keyframes beat{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+#specs button{padding:20px 8px;border-radius:18px;box-shadow:0 8px 20px #123b631c}
+#specs button::before{display:block;font-size:2.4rem;margin-bottom:6px}
+#specs button:nth-child(1)::before{content:"❤️"}#specs button:nth-child(2)::before{content:"🦷"}#specs button:nth-child(3)::before{content:"✨"}#specs button:nth-child(4)::before{content:"🧸"}#specs button:nth-child(5)::before{content:"🧠"}#specs button:nth-child(6)::before{content:"🩺"}
+#citylist button{background:linear-gradient(135deg,#123B63,#2a6ea8);color:#fff;border:0;padding:24px 10px;font-size:1.1rem;border-radius:16px}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);text-align:center}
+#home .search button{background:linear-gradient(135deg,#123B63,#2a7cc0)}
+h1,h2,h3,nav .logo{font-family:Georgia,'Times New Roman',serif;letter-spacing:0}
+#home h1{font-weight:700;font-size:clamp(2rem,7vw,3.4rem)}
+h2::after{content:"";display:block;width:60px;height:2px;background:currentColor;margin:10px auto 0}
+#home.alt,#citylist button,#home .search button,.photo{background:#123B63}
+.pulse,#specs button::before{display:none!important}
+button,input,select,textarea,.card,.slide,#specs button,#citylist button,#home .search{border-radius:4px!important;box-shadow:none!important}
+body{padding-bottom:70px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:18px auto}
+.quick a{background:#fff;color:#123B63;text-decoration:none;padding:16px 8px;border-radius:6px;font-weight:600;border-bottom:3px solid #8cbbe0}
+.quick b{display:block;font-size:1.7rem}
+.tabbar a[aria-current]{background:#EAF3FA;color:#123B63;font-weight:800}
+@media(prefers-reduced-motion:no-preference){section{animation:in .25s ease}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+section{padding:20px 16px}
+#home.alt{padding-top:24px;padding-bottom:24px}
+#home h1{font-size:clamp(1.8rem,6vw,3rem)}
+#hosp,#chambers{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding-bottom:10px}
+#hosp>*,#chambers>*{flex:0 0 min(300px,85%);scroll-snap-align:center}
+#specialities button,#citylist button{padding:12px 6px!important}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:9;display:flex;justify-content:center;background:#123B63;border-top:2px solid #EAF3FA;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{flex:1;max-width:130px;color:#fff;text-decoration:none;text-align:center;font-size:.72rem;padding:8px 2px}
+.tabbar b{display:block;font-size:1.2rem;line-height:1.4}
+@media(max-width:700px){nav a:not(.logo){display:none}}
+button{transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+:focus-visible{outline:3px solid #2a9be0;outline-offset:2px}
+nav a:not(.logo):hover{text-decoration:underline}
+</style>
+<style>
+#home.alt,.photo,#home .search button,#citylist button{background:#2B2FD0!important}
+#home.alt{background:linear-gradient(160deg,#3A1FBF,#2B2FD0 55%,#008C95)!important}
+nav,.tabbar,footer,body::before{background:#2B2FD0!important}
+nav{border-bottom:2px solid #FF5A5F}.tabbar{border-top:2px solid #FF5A5F!important}
+#home h1{color:#FFE45C}h2::after{background:#FF5A5F!important}
+button{background:#2B2FD0;border-color:#FF5A5F;color:#fff}
+#specs button{background:var(--card);color:var(--ink)}
+.card,.slide,#specs button{border-color:#FF5A5F88!important;border-top:3px solid #FF5A5F!important}
+.quick a{background:#FFF1F0;color:#2B2FD0;border-bottom-color:#FF5A5F}
+.tabbar a[aria-current]{background:#FF5A5F;color:#2B2FD0}
+.logo span{background:#FF5A5F;color:#2B2FD0}
+.quick a:nth-child(1){background:#FFE45C}.quick a:nth-child(2){background:#7CF5D8}.quick a:nth-child(3){background:#FFB4D2}.quick a:nth-child(4){background:#BDE3FF}
+#citylist button:nth-child(3n+2){background:#00767E!important}#citylist button:nth-child(3n){background:#B8246B!important}
+</style>
+<style>
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff!important;--soft:#FDECEC!important;--card:#fff!important;--ink:#7A0C14!important;--line:#F1B5B9!important;color-scheme:light!important}
+#home.alt,nav,.tabbar,footer,body::before,.photo,#citylist button,#home .search button,button{background:#C1121F!important;color:#fff}
+nav,.tabbar{border-color:#fff!important}
+#specs button{background:#fff!important;color:#7A0C14}
+#home h1{color:#fff}h2::after{background:#C1121F!important}
+button{border-color:#C1121F!important}
+.card,.slide,#specs button{border-color:#F1B5B9!important;border-top:3px solid #C1121F!important}
+.quick a,.quick a:nth-child(n){background:#fff!important;color:#C1121F;border-bottom-color:#7A0C14}
+.tabbar a[aria-current],.logo span{background:#fff!important;color:#C1121F!important}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a class="logo" href="#home"><span>+</span>CareConnect</a><a href="#specialities">Specialities</a><a href="#cities">Cities</a><a href="#doctors">Doctors</a><a href="#hospitals">Hospitals</a><a href="#admin">Admin</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#pharmacy">Pharmacies</a><a href="#join">For Doctors</a></nav>
+
+<section id="home" class="alt"><div>
+<svg class="pulse" viewBox="0 0 400 60" aria-hidden="true"><path d="M0 30H130l15-18 20 38 20-46 18 36 10-10h187"/></svg>
+<h1>Find the Right Doctor in West Bengal</h1>
+<p>Connecting you with trusted healthcare professionals near you.</p>
+<form class="search" id="find">
+<input id="q" placeholder="Doctor or speciality" aria-label="Doctor or speciality">
+<input id="loc" list="towns" placeholder="Location" aria-label="Location"><datalist id="towns"></datalist>
+<button>Find Doctors</button>
+</form>
+<div class="quick"><a href="#doctors"><b>⚕</b>Find a doctor</a><a href="#pharmacy"><b>℞</b>Book a chamber</a><a href="#hospitals"><b>✚</b>Hospitals</a><a href="#join"><b>＋</b>Add my profile</a></div>
+<p><strong>Demo website:</strong> all doctors and hospitals shown are fictional examples. In a medical emergency, call 112.</p>
+</div></section>
+
+<section id="specialities"><h2>Browse Specialities</h2><div class="chips" id="specs"></div></section>
+<section id="cities" class="alt"><h2>Popular Cities</h2><div class="chips" id="citylist"></div></section>
+
+<section id="doctors"><h2>Doctor Profiles</h2><p id="count" role="status"></p><div id="docs" tabindex="0" aria-label="Doctor slides"></div><div class="arrows"><button type="button" id="prev" aria-label="Previous doctor">‹</button><button type="button" id="next" aria-label="Next doctor">›</button></div></section>
+
+<section id="hospitals" class="alt"><h2>Find Hospitals</h2><div class="grid" id="hosp"></div></section>
+
+<section id="join"><h2>Doctors: Add Your Profile</h2>
+<form class="contact" id="add" style="margin:auto">
+<input name="code" type="password" required placeholder="Code from CareConnect" aria-label="Code from CareConnect">
+<input name="name" required placeholder="Full name" aria-label="Full name">
+<input name="q" required placeholder="Degree" aria-label="Degree">
+<select name="s" aria-label="Speciality"></select>
+<input name="exp" required type="number" min="0" max="70" placeholder="Years of experience" aria-label="Years of experience">
+<input name="fee" required type="number" min="0" placeholder="Consultation fee (₹)" aria-label="Consultation fee in rupees">
+<input name="clinic" required placeholder="Clinic address" aria-label="Clinic address">
+<input name="city" required list="towns" placeholder="City" aria-label="City">
+<input name="mob" required type="tel" placeholder="Mobile number" aria-label="Mobile number">
+<label>Your photo (optional) <input type="file" id="pic" accept="image/*"></label>
+<button>Add profile</button>
+<p id="added" role="status">Demo: profiles are saved only on this device.</p>
+</form></section>
+
+<section id="pharmacy"><h2>Pharmacy Chambers &amp; Appointments</h2><div class="grid" id="chambers"></div>
+<h3 style="text-align:center;margin-top:28px">Pharmacies: add a visiting doctor</h3>
+<form class="contact" id="ph" style="margin:auto">
+<input name="code" type="password" required placeholder="Code from CareConnect" aria-label="Code from CareConnect">
+<input name="shop" required placeholder="Pharmacy name" aria-label="Pharmacy name">
+<input name="doc" required placeholder="Doctor's name and degree" aria-label="Doctor's name and degree">
+<input name="s" required placeholder="Speciality" aria-label="Speciality">
+<input name="addr" required placeholder="Chamber address and city" aria-label="Chamber address and city">
+<input name="time" required placeholder="Days and timings, e.g. Mon, Fri 5-8 pm" aria-label="Days and timings">
+<input name="mob" type="tel" required placeholder="Appointment mobile number" aria-label="Appointment mobile number">
+<button>Add to list</button><p id="phmsg" role="status">Listings are saved only on this device.</p></form></section>
+
+<section id="admin"><h2>Admin Login</h2>
+<form class="contact" id="alog" style="margin:auto"><input type="password" id="apw" required placeholder="Admin password" aria-label="Admin password"><button>Log in</button><p id="amsg" role="status"></p></form>
+<div id="apanel" class="grid" hidden></div></section>
+
+<section id="about"><div><h2>About CareConnect</h2><p>CareConnect helps people in West Bengal discover healthcare professionals in one place. Search by speciality or city, compare experience and fees, then contact the clinic directly.</p><p>Before booking a real doctor, check their registration with the West Bengal Medical Council, or the dental council for dentists. CareConnect does not give medical advice.</p></div></section>
+
+<section id="contact" class="alt"><div><h2>Contact Us</h2><p>Example contact details:<br>Email: hello@example.com<br>Phone: +91 00000 00000<br>Address: Sample Office, Kolkata</p></div>
+<form class="contact" id="msg">
+<input required placeholder="Your name" aria-label="Your name">
+<input required type="email" placeholder="Your email" aria-label="Your email">
+<textarea required rows="4" placeholder="Your message" aria-label="Your message"></textarea>
+<button>Send message</button>
+<p id="sent" role="status"></p>
+</form></section>
+
+<div class="tabbar" role="navigation" aria-label="App menu"><a href="#home"><b>⌂</b>Home</a><a href="#specialities"><b>☰</b>Browse</a><a href="#doctors"><b>⚕</b>Doctors</a><a href="#pharmacy"><b>℞</b>Chambers</a><a href="#hospitals"><b>✚</b>Hospitals</a><a href="#join"><b>＋</b>Join</a><a href="#contact"><b>✉</b>Contact</a></div>
+<footer><strong>CareConnect</strong><br><a href="#admin" style="color:#fff">Admin login</a><p>Preview version. Listings are examples or unverified self-submissions. This site does not give medical advice.<br>In a medical emergency, call 112.</p><p>© 2026 CareConnect</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+const specs=["Cardiologist","Dentist","Dermatologist","Pediatrician","Neurologist","General Physician"];
+const cities=["Kolkata","Howrah","Durgapur","Siliguri","Asansol","Bardhaman"];
+const quals=["Example: MBBS, DM (Cardiology)","Example: BDS","Example: MBBS, MD (Dermatology)","Example: MBBS, MD (Paediatrics)","Example: MBBS, DM (Neurology)","Example: MBBS"];
+const exp=[14,7,9,11,16,5],fee=[900,400,600,500,1000,300];
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const card=(title,lines)=>{const c=el('article','','card');c.append(el('span','Example listing','tag'),el('h3',title),...lines.map(l=>el('p',l)));return c};
+const docs=specs.map((s,i)=>({name:"Dr. Example "+"ABCDEF"[i],s,city:cities[i],i}));
+let gone=[];try{gone=JSON.parse(localStorage.getItem('gone'))||[]}catch(e){}
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const delBox=remove=>{const w=el('div',''),o=el('button','Delete'),f=el('form','');o.type='button';f.hidden=true;
+f.innerHTML='<input type="password" required placeholder="Admin password" aria-label="Admin password"><button>Confirm delete</button><p role="status"></p>';
+o.onclick=()=>{f.hidden=!f.hidden};
+const fp=el('button','Use fingerprint');fp.type='button';f.insertBefore(fp,f.querySelector('p'));
+fp.onclick=async()=>{const m=f.querySelector('p'),rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+let id=null;try{id=localStorage.getItem('fp')}catch(e){}
+try{if(!id){if(await hex(f[0].value)!=='a3322462d65c6c77a3cb1da15a7b3992865a6654980315cd42b97555d0caedb2'){m.textContent='First time: enter the admin password, then tap Use fingerprint.';return}
+const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'CareConnect'},user:{id:rnd(),name:'admin',displayName:'Admin'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});
+localStorage.setItem('fp',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));m.textContent='Fingerprint set up. Tap Use fingerprint again to delete.';return}
+await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(id),x=>x.charCodeAt(0))}],userVerification:'required'}});remove()}
+catch(e){m.textContent='Fingerprint did not work here. Use the password.'}};
+f.onsubmit=async e=>{e.preventDefault();if(await hex(f[0].value)!=='a3322462d65c6c77a3cb1da15a7b3992865a6654980315cd42b97555d0caedb2'){f.querySelector('p').textContent='Wrong password.';return}remove()};
+w.append(o,f);return w};
+function draw(){
+const q=$('q').value.trim().toLowerCase(),l=$('loc').value.trim().toLowerCase();
+const found=docs.filter(d=>!gone.includes('d'+d.i)&&(d.name+' '+d.s).toLowerCase().includes(q)&&d.city.toLowerCase().includes(l));
+$('docs').replaceChildren(...found.map(d=>{
+const c=el('article','','slide'),p=el('div','','photo'),b=el('div','','info');
+p.innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Placeholder picture"><circle cx="50" cy="36" r="21" fill="#EAF3FA"/><path d="M10 100c2-27 18-39 40-39s38 12 40 39z" fill="#fff"/><path d="M36 65c0 26 28 26 28 0" fill="none" stroke="#123B63" stroke-width="3"/></svg>';
+b.append(el('span',d.q?'Not verified':'Example listing','tag'),el('h3',d.name),el('p',d.s),el('p',(d.q||quals[d.i])+' (not verified)'),el('p',(d.q?d.exp:exp[d.i])+' years experience, fee ₹'+(d.q?d.fee:fee[d.i])),el('p',(d.clinic||'Sample Clinic, Example Road')+', '+d.city),el('p','Mobile: '+(d.mob||'+91 00000 00000'),'mob'));
+if(d.photo){const im=new Image();im.src=d.photo;im.alt=d.name;im.style.cssText='width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 18px';p.replaceChildren(im)}
+b.append(delBox(()=>{if(d.i===undefined){docs.splice(docs.indexOf(d),1);saved.splice(saved.indexOf(d),1);store('docs',saved)}else{gone.push('d'+d.i);store('gone',gone)}draw()}));
+c.append(p,b);return c}));
+$('docs').scrollLeft=0;
+$('count').textContent=found.length?`Showing ${found.length} profile${found.length>1?'s':''}. Swipe or use the arrows.`:'No profiles match. Clear a search field or choose another speciality or city.';
+}
+const go=()=>{draw();location.hash='doctors'};
+const chips=(box,list,field,other)=>list.forEach(x=>{const b=el('button',x);b.type='button';b.onclick=()=>{$(field).value=x;$(other).value='';go()};$(box).append(b)});
+chips('specs',specs,'q','loc');chips('citylist',cities,'loc','q');
+cities.forEach(c=>{const o=document.createElement('option');o.value=c;$('towns').append(o)});
+$('hosp').append(...cities.map((c,i)=>card("Example Hospital "+"ABCDEF"[i],["Address: Sample Road, "+c+", West Bengal","Contact: +91 00000 00000"])));
+const slide=n=>$('docs').scrollBy({left:n*316,behavior:'smooth'});
+$('prev').onclick=()=>slide(-1);$('next').onclick=()=>slide(1);
+let saved=[];try{saved=JSON.parse(localStorage.getItem('docs'))||[]}catch(e){}
+docs.unshift(...saved);
+specs.forEach(s=>$('add').elements.s.add(new Option(s)));
+const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=260;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,260,260);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;const r=new FileReader();r.onload=()=>im.src=r.result;r.readAsDataURL(f)});
+$('add').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+if(d.code.replace(/\s/g,'').toLowerCase()!=='doctorconnect'){$('added').textContent='That code is not correct. Ask CareConnect for your code.';return}
+delete d.code;const f=$('pic').files[0];
+if(f)try{d.photo=await shrink(f)}catch(x){$('added').textContent='That photo could not be read. Try a JPG or PNG.';return}
+saved.unshift(d);docs.unshift(d);try{localStorage.setItem('docs',JSON.stringify(saved))}catch(x){}
+e.target.reset();$('q').value='';$('loc').value='';$('added').textContent='Profile added on this device.';go()};
+const sample={shop:'Example Pharmacy',doc:'Dr. Example A, MBBS (example)',s:'General Physician',addr:'Sample Road, Kolkata',time:'Mon, Wed, Fri, 5-8 pm',mob:'+91 00000 00000'};
+let ch=[];try{ch=JSON.parse(localStorage.getItem('chambers'))||[]}catch(e){}
+const hex=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(n=>n.toString(16).padStart(2,'0')).join('');
+var pub=[];
+function rooms(){$('chambers').replaceChildren(...[...ch,...(pub||[]),sample].filter(x=>x!==sample||(!gone.includes('shop')&&!(pub&&pub.length))).map(x=>{
+const c=el('article','','card');c.append(el('span',x===sample?'Example listing':'Not verified','tag'),el('h3',x.shop),el('p',x.doc+', '+x.s),el('p','Chamber: '+x.addr),el('p','Timings: '+x.time),el('p','Appointments: '+x.mob,'mob'));
+const open=el('button','Book appointment'),f=el('form','');open.type='button';f.hidden=true;f.style.cssText='gap:8px;margin-top:8px';
+f.innerHTML='<input required placeholder="Patient name" aria-label="Patient name"><input required type="date" aria-label="Preferred date"><button>Continue</button><p role="status"></p>';
+open.onclick=()=>{f.hidden=!f.hidden};
+f.onsubmit=e=>{e.preventDefault();const out=f.querySelector('p');let n=x.mob.replace(/\D/g,'');if(n.length===11&&n[0]==='0')n=n.slice(1);if(n.length===10)n='91'+n;
+if(x===sample){out.textContent='Example only: no appointment was booked.';return}
+const a=el('a','Send request on WhatsApp');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Appointment request: '+f[0].value+', '+x.doc+', on '+f[1].value);a.target='_blank';a.rel='noopener';a.style.color='inherit';
+out.replaceChildren('Not booked yet. Call '+x.mob+' or ',a,'. Wait for the pharmacy to confirm.')};
+c.append(open,f,x.pub?'':delBox(()=>{if(x===sample){gone.push('shop');store('gone',gone)}else{ch.splice(ch.indexOf(x),1);store('chambers',ch)}rooms()}));return c}))}
+$('ph').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+if(d.code.replace(/\s/g,'').toLowerCase()!=='doctorconnect'){$('phmsg').textContent='That code is not correct.';return}
+delete d.code;ch.unshift(d);try{localStorage.setItem('chambers',JSON.stringify(ch))}catch(x){}
+e.target.reset();$('phmsg').textContent='Added on this device.';rooms()};
+rooms();
+function panel(){
+const row=(t,del)=>{const c=el('article','','card'),b=el('button','Delete');b.type='button';let sure=false;
+b.onclick=()=>{if(!sure){sure=true;b.textContent='Tap again to delete';return}del();draw();rooms();panel()};c.append(el('h3',t),b);return c};
+const list=docs.filter(d=>!gone.includes('d'+d.i)).map(d=>row(d.name+' ('+d.s+')',()=>{if(d.i===undefined){docs.splice(docs.indexOf(d),1);saved.splice(saved.indexOf(d),1);store('docs',saved)}else{gone.push('d'+d.i);store('gone',gone)}}));
+ch.forEach(x=>list.push(row(x.shop+': '+x.doc,()=>{ch.splice(ch.indexOf(x),1);store('chambers',ch)})));
+const out=el('button','Log out');out.type='button';out.onclick=()=>{$('apanel').hidden=true;$('alog').hidden=false;$('apanel').replaceChildren()};
+$('apanel').replaceChildren(...list,out)}
+$('alog').onsubmit=async e=>{e.preventDefault();if(await hex($('apw').value.replace(/\s/g,''))!=='a3322462d65c6c77a3cb1da15a7b3992865a6654980315cd42b97555d0caedb2'){$('amsg').textContent='Wrong password.';return}
+e.target.reset();$('amsg').textContent='';$('alog').hidden=true;$('apanel').hidden=false;panel()};
+const views={admin:['admin'],home:['home'],specialities:['specialities','cities'],cities:['specialities','cities'],doctors:['doctors'],hospitals:['hospitals'],pharmacy:['pharmacy'],join:['join'],about:['about','contact'],contact:['about','contact']};
+const show=()=>{const k=location.hash.slice(1),ids=views[k]||views.home;document.querySelectorAll('section').forEach(s=>s.hidden=!ids.includes(s.id));document.querySelector('footer').hidden=ids[0]!=='about';scrollTo({top:0,behavior:'instant'})};
+const mark=()=>document.querySelectorAll('.tabbar a').forEach(a=>a.getAttribute('href')===(location.hash||'#home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+addEventListener('hashchange',show);show();addEventListener('hashchange',mark);mark();
+$('find').onsubmit=e=>{e.preventDefault();go()};
+$('msg').onsubmit=e=>{e.preventDefault();e.target.reset();$('sent').textContent='This is a demo, so your message was not sent.'};
+draw();
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+docs.length=0;docs.push(...saved,...j.doctors.map((d,n)=>({...d,i:'p'+n+d.name})));
+pub=j.pharmacies.map(x=>({...x,pub:true}));
+$('hosp').replaceChildren(...j.hospitals.map(h=>{const c=card(h.name,['Address: '+h.addr,'Contact: '+h.mob]);c.querySelector('.tag').remove();return c}));
+draw();rooms()}).catch(()=>{});
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

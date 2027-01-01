@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CareConnect Admin</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:560px;padding:16px;background:#FDECEC;color:#C1121F}input,button,select{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:4px 0;border-radius:6px;border:1px solid #F1B5B9}button{background:#C1121F;color:#fff}.c{background:#fff;padding:12px;margin:8px 0;border-radius:6px}</style></head><body>
+<h1>CareConnect Admin</h1>
+<select id="kind"><option value="doctors">Doctors</option><option value="hospitals">Hospitals</option><option value="pharmacies">Pharmacies</option></select>
+<form id="f"></form><div id="list"></div>
+<button id="dl">Download data.json</button>
+<p>Changes go live only after you upload data.json to GitHub.</p>
+<script>
+const $=i=>document.getElementById(i);
+const fields={doctors:{name:'Name',s:'Speciality',q:'Degree',exp:'Years of experience',fee:'Fee (₹)',clinic:'Clinic address',city:'City',mob:'Mobile'},hospitals:{name:'Hospital name',addr:'Address',mob:'Contact number'},pharmacies:{shop:'Pharmacy name',doc:'Visiting doctor and degree',s:'Speciality',addr:'Chamber address',time:'Days and timings',mob:'Appointment mobile'}};
+let data={doctors:[],hospitals:[],pharmacies:[]},edit=-1;
+const save=()=>{try{localStorage.setItem('draft',JSON.stringify(data))}catch(e){}};
+function form(v={}){const k=$('kind').value;$('f').replaceChildren(...Object.entries(fields[k]).map(([n,l])=>{const i=document.createElement('input');i.name=n;i.placeholder=l;i.required=true;i.value=v[n]||'';return i}));
+const b=document.createElement('button');b.textContent=edit<0?'Add':'Save changes';$('f').append(b)}
+function list(){const k=$('kind').value;$('list').replaceChildren(...data[k].map((x,n)=>{const d=document.createElement('div');d.className='c';d.textContent=x.name||x.shop+': '+x.doc;
+const e=document.createElement('button'),r=document.createElement('button');e.textContent='Edit';r.textContent='Delete';
+e.onclick=()=>{edit=n;form(x);scrollTo(0,0)};r.onclick=()=>{if(r.textContent==='Delete'){r.textContent='Tap again to delete';return}data[k].splice(n,1);edit=-1;save();form();list()};d.append(e,r);return d}))}
+$('f').onsubmit=ev=>{ev.preventDefault();const k=$('kind').value,v=Object.fromEntries(new FormData(ev.target));if(edit<0)data[k].push(v);else data[k][edit]={...data[k][edit],...v};edit=-1;save();form();list()};
+$('kind').onchange=()=>{edit=-1;form();list()};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='data.json';a.click()};
+(async()=>{try{const d=JSON.parse(localStorage.getItem('draft'));if(d)data=d;else{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)data=await r.json()}}catch(e){}form();list()})();
+</script></body></html>
